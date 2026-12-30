@@ -286,7 +286,7 @@ public class FluidDrawerTile extends ControllableDrawerTile<FluidDrawerTile>
         if (StorageUtil.simulateInsert(handler, fluid, FluidConstants.BUCKET, null) != FluidConstants.BUCKET) {
             return;
         }
-        if (!pickup.pickupBlock(null, level, target, level.getBlockState(target)).is(fluidState.getType().getBucket())) {
+        if (!pickup.pickupBlock(null, level, target, level.getBlockState(target)).typeHolder().is(fluidState.getType().getBucket())) {
             return;
         }
         try (Transaction transaction = Transaction.openOuter()) {

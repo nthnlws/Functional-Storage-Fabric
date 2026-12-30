@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "functionalstorage:cherry_drawer_4"
+        "recipes": "functionalstorage:cherry_drawer_4"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -85,7 +85,7 @@ public class FSAttachments {
                         "functional_upgrade_behavior", builder -> builder.persistent(FunctionalUpgradeBehavior.CODEC));
 
         public static final DataComponentType<HolderSet<Item>> INCOMPATIBLE_UPGRADES = register("incompatible_upgrades",
-                        builder -> builder.persistent(RegistryCodecs.homogeneousList(Registries.ITEM)));
+                        builder -> builder.persistent(RegistryCodecs.holderSet(Registries.ITEM)));
 
         private static <T> DataComponentType<T> register(String name,
                         UnaryOperator<DataComponentType.Builder<T>> builder) {

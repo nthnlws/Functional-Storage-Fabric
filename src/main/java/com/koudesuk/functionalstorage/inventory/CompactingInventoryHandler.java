@@ -209,7 +209,7 @@ public abstract class CompactingInventoryHandler extends SnapshotParticipant<Int
         return compoundTag;
     }
 
-    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderGetter.Provider registries) {
         this.parent = ItemStack.CODEC
                 .parse(net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, registries),
                         nbt.getCompoundOrEmpty(PARENT))

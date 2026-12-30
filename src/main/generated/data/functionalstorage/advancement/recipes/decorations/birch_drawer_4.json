@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "functionalstorage:birch_drawer_4"
+        "recipes": "functionalstorage:birch_drawer_4"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

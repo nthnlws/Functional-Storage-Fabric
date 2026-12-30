@@ -2,8 +2,7 @@ package com.koudesuk.functionalstorage.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.references.ItemIds;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -20,13 +19,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public abstract class MilkFluid extends Fluid {
 
-    @Override
-    public Item getBucket() {
-        return Items.MILK_BUCKET;
+    protected MilkFluid() {
+        super(Fluid.Properties.of().bucketItem(ItemIds.MILK_BUCKET));
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid,
+    public boolean isFalling(FluidState state) {
+        return false;
+    }
+
+    @Override
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState fluid,
             Direction direction) {
         return true;
     }

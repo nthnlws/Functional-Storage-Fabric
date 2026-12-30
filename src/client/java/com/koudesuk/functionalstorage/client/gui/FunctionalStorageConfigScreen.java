@@ -119,7 +119,7 @@ public class FunctionalStorageConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        minecraft.gui.setScreen(parent);
     }
 
     /**
@@ -198,14 +198,14 @@ public class FunctionalStorageConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int left = getContentX();
             int top = getContentY();
             int height = getContentHeight();
             graphics.text(font, label, left, top + (height - font.lineHeight) / 2, LABEL_COLOR);
             if (box != null) {
                 box.setPosition(left + getContentWidth() - box.getWidth(), top + (height - box.getHeight()) / 2);
-                box.extractRenderState(graphics, mouseX, mouseY, a);
+                box.extractRenderState(graphics);
             }
         }
 

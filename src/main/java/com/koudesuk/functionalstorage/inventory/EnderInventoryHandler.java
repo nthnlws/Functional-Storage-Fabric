@@ -30,7 +30,7 @@ public class EnderInventoryHandler extends BigInventoryHandler {
     }
 
     @Override
-    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderGetter.Provider registries) {
         super.deserializeNBT(nbt, registries);
         this.locked = nbt.getBooleanOr(NBT_LOCKED, false);
         this.voidItems = nbt.getBooleanOr(NBT_VOID, false);

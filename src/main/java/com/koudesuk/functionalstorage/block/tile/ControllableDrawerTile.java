@@ -551,7 +551,7 @@ public abstract class ControllableDrawerTile<T extends ControllableDrawerTile<T>
      * Public method for loading tile data from an ItemStack's component data.
      * This is used in Block.setPlacedBy() to restore tile state.
      */
-    public void loadFromTag(CompoundTag tag, HolderLookup.Provider registries) {
+    public void loadFromTag(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
         this.loadAdditional(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
     }
 
@@ -602,7 +602,7 @@ public abstract class ControllableDrawerTile<T extends ControllableDrawerTile<T>
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

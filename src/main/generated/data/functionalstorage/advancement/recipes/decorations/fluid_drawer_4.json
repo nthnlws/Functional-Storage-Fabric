@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "functionalstorage:fluid_drawer_4"
+        "recipes": "functionalstorage:fluid_drawer_4"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

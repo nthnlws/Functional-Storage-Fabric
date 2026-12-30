@@ -11,8 +11,12 @@ import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -64,19 +68,22 @@ public class CopyComponentsRecipe implements CraftingRecipe {
             return builder;
         }
     };
+    private static final StreamCodec<RegistryFriendlyByteBuf, List<DataComponentType<?>>> COMPONENTS_CODEC = ByteBufCodecs
+            .<RegistryFriendlyByteBuf, DataComponentType<?>>list()
+            .apply(ByteBufCodecs.registry(Registries.DATA_COMPONENT_TYPE));
     public static final StreamCodec<RegistryFriendlyByteBuf, CopyComponentsRecipe> STREAM_CODEC = new StreamCodec<>() {
         @Override
         public CopyComponentsRecipe decode(RegistryFriendlyByteBuf buffer) {
             var recipe = ShapedRecipe.STREAM_CODEC.decode(buffer);
             return new CopyComponentsRecipe(recipe, buffer.readVarInt(),
-                    buffer.readList(ByteBufCodecs.idMapper(BuiltInRegistries.DATA_COMPONENT_TYPE)));
+                    COMPONENTS_CODEC.decode(buffer));
         }
 
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, CopyComponentsRecipe value) {
             ShapedRecipe.STREAM_CODEC.encode(buffer, value.wrapped);
             buffer.writeVarInt(value.copyIndex);
-            buffer.writeCollection(value.components, ByteBufCodecs.idMapper(BuiltInRegistries.DATA_COMPONENT_TYPE));
+            COMPONENTS_CODEC.encode(buffer, value.components);
         }
     };
     public static final RecipeSerializer<CopyComponentsRecipe> SERIALIZER = new RecipeSerializer<>(CODEC,
@@ -149,8 +156,14 @@ public class CopyComponentsRecipe implements CraftingRecipe {
             }
 
             @Override
-            public void includeRootAdvancement() {
-                output.includeRootAdvancement();
+            public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
+                return output.lookup(key);
+            }
+
+            @Override
+            @Deprecated
+            public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
+                return output.listContextElements(key);
             }
 
             @Override

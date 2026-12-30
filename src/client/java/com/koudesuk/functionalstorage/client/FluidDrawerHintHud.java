@@ -4,7 +4,6 @@ import com.koudesuk.functionalstorage.block.tile.FluidDrawerTile;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -26,9 +25,9 @@ public final class FluidDrawerHintHud {
     private FluidDrawerHintHud() {
     }
 
-    public static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void extractRenderState(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.options.hideGui || minecraft.screen != null || minecraft.player == null || minecraft.level == null)
+        if (minecraft.gui.hud.isHidden() || minecraft.gui.screen() != null || minecraft.player == null || minecraft.level == null)
             return;
         if (!(minecraft.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK)
             return;
@@ -50,7 +49,7 @@ public final class FluidDrawerHintHud {
         int x = graphics.guiWidth() / 2 + 10;
         int y = graphics.guiHeight() / 2 - 4;
         graphics.tooltip(minecraft.font, lines, x, y,
-                (screenWidth, screenHeight, mouseX, mouseY, width, height) -> new Vector2i(x, y), null);
+                (screenWidth, screenHeight, mouseX, mouseY, width, height) -> new Vector2i(x, y), null, 0);
     }
 
     private static boolean isFluidContainer(ItemStack stack) {

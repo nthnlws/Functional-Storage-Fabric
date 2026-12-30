@@ -123,7 +123,7 @@ public class ControllerRenderer<T extends StorageControllerTile>
 
     private static void renderShape(PoseStack.Pose pose, VertexConsumer consumer, VoxelShape shape,
             double x, double y, double z, float red, float green, float blue, float alpha) {
-        float lineWidth = Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth;
+        float lineWidth = Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
         shape.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
             float nx = (float) (x2 - x1);
             float ny = (float) (y2 - y1);

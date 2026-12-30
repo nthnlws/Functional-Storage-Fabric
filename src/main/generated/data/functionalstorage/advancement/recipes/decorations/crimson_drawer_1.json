@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "functionalstorage:crimson_drawer_1"
+        "recipes": "functionalstorage:crimson_drawer_1"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

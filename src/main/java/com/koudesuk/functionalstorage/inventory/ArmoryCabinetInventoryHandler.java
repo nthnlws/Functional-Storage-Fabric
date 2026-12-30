@@ -236,7 +236,7 @@ public abstract class ArmoryCabinetInventoryHandler extends SnapshotParticipant<
         return nbt;
     }
 
-    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderGetter.Provider registries) {
         net.minecraft.nbt.ListTag tagList = nbt.getListOrEmpty("Items");
         for (int i = 0; i < tagList.size(); i++) {
             CompoundTag itemTag = tagList.getCompoundOrEmpty(i);

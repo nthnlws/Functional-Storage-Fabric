@@ -52,7 +52,7 @@ public class DrawerMenu extends AbstractContainerMenu {
 
         // Storage Upgrades - dynamic count
         for (int i = 0; i < storageSlotCount; ++i) {
-            this.addSlot(new Slot(storageUpgrades, i, 10 + i * 18, 70) {
+            this.addSlot(new Slot(storageUpgrades, i, 10 + i * 18, 70, net.minecraft.world.inventory.Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return com.koudesuk.functionalstorage.block.tile.ControllableDrawerTile.isStorageUpgrade(stack)
@@ -81,7 +81,7 @@ public class DrawerMenu extends AbstractContainerMenu {
 
         // Utility Upgrades - dynamic count
         for (int i = 0; i < utilitySlotCount; ++i) {
-            this.addSlot(new Slot(utilityUpgrades, i, 114 + i * 18, 70) {
+            this.addSlot(new Slot(utilityUpgrades, i, 114 + i * 18, 70, net.minecraft.world.inventory.Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return com.koudesuk.functionalstorage.block.tile.ControllableDrawerTile
@@ -104,13 +104,13 @@ public class DrawerMenu extends AbstractContainerMenu {
         // textures/gui/background.png is drawn
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 102 + i * 18));
+                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 102 + i * 18, net.minecraft.world.inventory.Slot.Section.INVENTORY));
             }
         }
 
         // Hotbar
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160, net.minecraft.world.inventory.Slot.Section.HOTBAR));
         }
     }
 

@@ -25,9 +25,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Inventory;
@@ -52,7 +53,7 @@ public class DrawerScreen extends AbstractContainerScreen<DrawerMenu> {
 
     // 26.1 draws nothing for a color without alpha, so every color here is ARGB
     private static final int TITLE_COLOR = 0xFF404040;
-    private static final int LABEL_COLOR = ARGB.opaque(ChatFormatting.DARK_GRAY.getColor());
+    private static final int LABEL_COLOR = ARGB.opaque(TextColor.DARK_GRAY.getValue());
     private static final int AMOUNT_COLOR = 0xFFFFFFFF;
     private static final int HIGHLIGHT = 0x80FFFFFF;
 
@@ -99,14 +100,14 @@ public class DrawerScreen extends AbstractContainerScreen<DrawerMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
 
         // The whole panel, player inventory slots included, like Titanium's BasicContainerScreen
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, i, j, 0, 0, this.imageWidth, this.imageHeight,
+        guiGraphics.blit(GuiPipeline.TEXTURED, BACKGROUND, i, j, 0, 0, this.imageWidth, this.imageHeight,
                 SHEET_SIZE, SHEET_SIZE);
 
         // Render title at top of GUI (centered) - matching Titanium library's approach
@@ -158,17 +159,17 @@ public class DrawerScreen extends AbstractContainerScreen<DrawerMenu> {
 
     private void drawFace(GuiGraphicsExtractor guiGraphics, int i, int j, String path) {
         Identifier drawerFace = Identifier.fromNamespaceAndPath(FunctionalStorage.MOD_ID, path);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, drawerFace, i + 64, j + 16, 0, 0, 48, 48, 48, 48);
+        guiGraphics.blit(GuiPipeline.TEXTURED, drawerFace, i + 64, j + 16, 0, 0, 48, 48, 48, 48);
     }
 
     // The slot frame sits one pixel up and left of the slot, as Titanium's SlotsScreenAddon draws it
     private void drawSlotBackground(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x - 1, y - 1, SLOT_U, SLOT_V, SLOT_SIZE, SLOT_SIZE,
+        guiGraphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x - 1, y - 1, SLOT_U, SLOT_V, SLOT_SIZE, SLOT_SIZE,
                 SHEET_SIZE, SHEET_SIZE);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         if (this.menu.getTile() instanceof StorageControllerTile) {
             guiGraphics.text(this.font, Component.translatable("gui.functionalstorage.storage_range"), 10, 59,
                     LABEL_COLOR, false);
@@ -193,8 +194,10 @@ public class DrawerScreen extends AbstractContainerScreen<DrawerMenu> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         // Render Item Drawer Contents
         if (this.menu.getTile() instanceof DrawerTile tile) {
@@ -281,7 +284,7 @@ public class DrawerScreen extends AbstractContainerScreen<DrawerMenu> {
                 if (sprite != null) {
                     int rgb = FluidVariantRendering.getColor(displayResource) & 0xFFFFFF;
                     float alpha = resource.isBlank() ? 0.4f : 1.0f; // Dimmed when locked but empty
-                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, itemX, itemY, 16, 16,
+                    guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, itemX, itemY, 16, 16,
                             ARGB.color(alpha, rgb));
                 }
 

@@ -200,7 +200,7 @@ public class FunctionalStorage implements ModInitializer {
                 if (clone.has(com.koudesuk.functionalstorage.registry.FSAttachments.STYLE))
                         return clone;
                 java.util.List<net.minecraft.world.item.ItemStack> drops = net.minecraft.world.level.block.Block
-                                .getDrops(state, level, pos, tile);
+                                .getDrops(state, level, pos, tile, null, net.minecraft.world.item.ItemStack.EMPTY);
                 return drops.isEmpty() ? null : drops.getFirst();
         }
 }

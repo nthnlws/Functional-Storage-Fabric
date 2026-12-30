@@ -18,7 +18,10 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -28,7 +31,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallbac
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 
@@ -60,11 +62,11 @@ public class FunctionalStorageClient implements ClientModInitializer {
                 ModelLoadingPlugin.register(new FramedDrawerModelLoader());
                 // Framed items draw their design through this special model ("functionalstorage:framed"
                 // in their items/*.json), registered before the first resource load reads them
-                SpecialModelRenderers.ID_MAPPER.put(FramedDrawerItemRenderer.ID, FramedDrawerItemRenderer.Unbaked.MAP_CODEC);
+                Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, FramedDrawerItemRenderer.ID, FramedDrawerItemRenderer.Unbaked.MAP_CODEC);
                 // Drawer items show what they hold on their front ("functionalstorage:drawer"), and the tools
                 // color their layers by mode ("functionalstorage:tool"), like the original
-                SpecialModelRenderers.ID_MAPPER.put(DrawerContentsItemRenderer.ID, DrawerContentsItemRenderer.Unbaked.MAP_CODEC);
-                ItemTintSources.ID_MAPPER.put(ToolTintSource.ID, ToolTintSource.MAP_CODEC);
+                Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, DrawerContentsItemRenderer.ID, DrawerContentsItemRenderer.Unbaked.MAP_CODEC);
+                Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, ToolTintSource.ID, ToolTintSource.MAP_CODEC);
                 HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(FunctionalStorage.MOD_ID, "fluid_drawer_hint"),
                                 FluidDrawerHintHud::extractRenderState);
                 ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
@@ -79,7 +81,7 @@ public class FunctionalStorageClient implements ClientModInitializer {
                                 lines.addAll(behavior.getTooltip());
                         // In a drawer's screen, where a direction upgrade works seen from the drawer's front
                         if (UpgradeItem.isDirectionUpgrade(stack.getItem())
-                                        && Minecraft.getInstance().screen instanceof DrawerScreen screen)
+                                        && Minecraft.getInstance().gui.screen() instanceof DrawerScreen screen)
                                 lines.add(Math.min(3, lines.size()), Component.translatable(
                                                 "drawer_upgrade.functionalstorage.relative_direction",
                                                 UpgradeItem.getRelativeDirection(screen.getMenu().getTile().getFacingDirection(),
@@ -90,43 +92,47 @@ public class FunctionalStorageClient implements ClientModInitializer {
                 ClientTooltipComponentCallback.EVENT.register(data -> data instanceof DrawerContentsTooltip contents
                                 ? DrawerClientTooltipComponent.create(contents)
                                 : null);
-                MenuScreens.register(FunctionalStorageMenus.DRAWER, DrawerScreen::new);
-                MenuScreens.register(FunctionalStorageMenus.ARMORY_CABINET,
+                // Fabric keeps the client registries open until mods have initialized
+                var menuScreens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
+                var renderers = (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+
+                MenuScreens.register(menuScreens, FunctionalStorageMenus.DRAWER, DrawerScreen::new);
+                MenuScreens.register(menuScreens, FunctionalStorageMenus.ARMORY_CABINET,
                                 com.koudesuk.functionalstorage.client.gui.ArmoryCabinetScreen::new);
 
                 // Block entity renderers (drawers and compacting drawers share the same visuals
                 // across framed variants)
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.DRAWER,
                                 ctx -> new DrawerRenderer<>());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FRAMED_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FRAMED_DRAWER,
                                 ctx -> new DrawerRenderer<>());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.SIMPLE_COMPACTING_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.SIMPLE_COMPACTING_DRAWER,
                                 ctx -> new SimpleCompactingDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FRAMED_SIMPLE_COMPACTING_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FRAMED_SIMPLE_COMPACTING_DRAWER,
                                 ctx -> new SimpleCompactingDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.COMPACTING_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.COMPACTING_DRAWER,
                                 ctx -> new CompactingDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FRAMED_COMPACTING_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FRAMED_COMPACTING_DRAWER,
                                 ctx -> new CompactingDrawerRenderer());
 
                 // Fluid drawer renderers
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FLUID_DRAWER_1,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FLUID_DRAWER_1,
                                 ctx -> new FluidDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FLUID_DRAWER_2,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FLUID_DRAWER_2,
                                 ctx -> new FluidDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FLUID_DRAWER_4,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FLUID_DRAWER_4,
                                 ctx -> new FluidDrawerRenderer());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FRAMED_FLUID_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FRAMED_FLUID_DRAWER,
                                 ctx -> new FluidDrawerRenderer());
 
                 // Ender drawer renderer
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.ENDER_DRAWER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.ENDER_DRAWER,
                                 ctx -> new EnderDrawerRenderer());
 
                 // Register controller renderer for linking tool visualization
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.STORAGE_CONTROLLER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.STORAGE_CONTROLLER,
                                 ctx -> new ControllerRenderer<>());
-                BlockEntityRenderers.register(FunctionalStorageBlockEntities.FRAMED_DRAWER_CONTROLLER,
+                BlockEntityRenderers.register(renderers, FunctionalStorageBlockEntities.FRAMED_DRAWER_CONTROLLER,
                                 ctx -> new ControllerRenderer<>());
 
                 registerMilkFluidRenderHandler();
@@ -144,6 +150,7 @@ public class FunctionalStorageClient implements ClientModInitializer {
                 Material still = new Material(Identifier.withDefaultNamespace("block/water_still"));
                 Material flowing = new Material(Identifier.withDefaultNamespace("block/water_flow"));
                 FluidModel.Unbaked milkModel = new FluidModel.Unbaked(still, flowing, null, null);
-                FluidRenderingRegistry.register(FunctionalStorage.MILK, FunctionalStorage.MILK_FLOWING, milkModel);
+                FluidRenderingRegistry.register(FunctionalStorage.MILK, milkModel);
+                FluidRenderingRegistry.register(FunctionalStorage.MILK_FLOWING, milkModel);
         }
 }

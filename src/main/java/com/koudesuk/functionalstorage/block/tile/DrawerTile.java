@@ -134,7 +134,7 @@ public class DrawerTile extends ItemControllableDrawerTile<DrawerTile>
                     long extracted = handler.extractFromSlot(slot, resource, maxExtract, transaction);
                     if (extracted > 0) {
                         net.minecraft.world.item.ItemStack stack = resource.toStack((int) extracted);
-                        player.getInventory().placeItemBackInInventory(stack);
+                        player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
                         transaction.commit();
                     }
                 }

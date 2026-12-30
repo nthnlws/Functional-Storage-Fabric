@@ -15,8 +15,8 @@ public record DrawerClickPayload(BlockHitResult hit) implements CustomPacketPayl
             Identifier.fromNamespaceAndPath(FunctionalStorage.MOD_ID, "drawer_click"));
 
     public static final StreamCodec<FriendlyByteBuf, DrawerClickPayload> STREAM_CODEC = StreamCodec.of(
-            (buf, payload) -> buf.writeBlockHitResult(payload.hit()),
-            buf -> new DrawerClickPayload(buf.readBlockHitResult()));
+            (buf, payload) -> BlockHitResult.STREAM_CODEC.encode(buf, payload.hit()),
+            buf -> new DrawerClickPayload(BlockHitResult.STREAM_CODEC.decode(buf)));
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

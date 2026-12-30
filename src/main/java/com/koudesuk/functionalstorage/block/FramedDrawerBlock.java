@@ -44,7 +44,7 @@ public class FramedDrawerBlock extends DrawerBlock implements FramedBlock {
 
     private static BlockBehaviour.Properties defaultProperties() {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.5f, 1.5f).noOcclusion()
-                .isViewBlocking((state, level, pos) -> false);
+                .isViewBlocking((state, level, pos, box) -> false);
     }
 
     @Override

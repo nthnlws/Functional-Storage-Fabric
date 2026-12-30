@@ -20,6 +20,6 @@ public class FunctionalStorageFluidTagProvider extends FabricTagsProvider.FluidT
     @Override
     protected void addTags(HolderLookup.Provider arg) {
         // Empty on purpose, for data packs to fill
-        valueLookupBuilder(StorageTags.FLUID_DRAWER_STORAGE_DENYLIST);
+        builder(StorageTags.FLUID_DRAWER_STORAGE_DENYLIST);
     }
 }

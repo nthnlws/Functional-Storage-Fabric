@@ -30,7 +30,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.resources.Identifier;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
 
 public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
 
@@ -67,8 +70,9 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
         }
 
         @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput exporter) {
-                return new RecipeProvider(registries, exporter) {
+        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
+                        BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+                return new RecipeProvider(recipes, advancements) {
                         @Override
                         public void buildRecipes() {
                 // Unlocks still use the plain tag, but a drawer is only used up while it is empty: like the
@@ -77,7 +81,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                 Ingredient EMPTY_DRAWER = new TagWithoutComponentIngredient(DRAWER).toVanilla();
 
                 SpecialRecipeBuilder.special(com.koudesuk.functionalstorage.recipe.FramedDrawerRecipe::new)
-                                .save(exporter, "functionalstorage:framed");
+                                .save(output, "functionalstorage:framed");
 
                 // ===== UPGRADES =====
 
@@ -88,7 +92,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('I', IRON_INGOTS)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Void Upgrade
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.VOID_UPGRADE)
@@ -96,7 +100,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('I', OBSIDIANS)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Configuration Tool
                 shaped(RecipeCategory.TOOLS, FunctionalStorageItems.CONFIGURATION_TOOL)
@@ -106,7 +110,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('E', Items.EMERALD)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Linking Tool
                 shaped(RecipeCategory.TOOLS, FunctionalStorageItems.LINKING_TOOL)
@@ -116,18 +120,18 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('E', Items.DIAMOND)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Copper Upgrade (uses CHESTS_WOODEN tag)
                 shaped(RecipeCategory.MISC,
                                 FunctionalStorageItems.STORAGE_UPGRADES.get(StorageUpgradeItem.StorageTier.COPPER))
                                 .pattern("IBI").pattern("CDC").pattern("IBI")
                                 .define('I', Items.COPPER_INGOT)
-                                .define('B', Items.COPPER_BLOCK)
+                                .define('B', Items.COPPER_BLOCK.weathering().unaffected())
                                 .define('C', WOODEN_CHESTS)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Gold Upgrade (uses WOODEN_CHESTS tag)
                 shaped(RecipeCategory.MISC,
@@ -141,7 +145,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .unlockedBy("has_copper_upgrade",
                                                 has(FunctionalStorageItems.STORAGE_UPGRADES
                                                                 .get(StorageUpgradeItem.StorageTier.COPPER)))
-                                .save(exporter);
+                                .save(output);
 
                 // Diamond Upgrade (uses WOODEN_CHESTS tag)
                 shaped(RecipeCategory.MISC,
@@ -155,7 +159,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .unlockedBy("has_gold_upgrade",
                                                 has(FunctionalStorageItems.STORAGE_UPGRADES
                                                                 .get(StorageUpgradeItem.StorageTier.GOLD)))
-                                .save(exporter);
+                                .save(output);
 
                 // Redstone Upgrade
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.REDSTONE_UPGRADE)
@@ -165,7 +169,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', Items.COMPARATOR)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Netherite Upgrade (smithing)
                 net.minecraft.data.recipes.SmithingTransformRecipeBuilder.smithing(
@@ -178,7 +182,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 RecipeCategory.MISC,
                                 FunctionalStorageItems.STORAGE_UPGRADES.get(StorageUpgradeItem.StorageTier.NETHERITE))
                                 .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-                                .save(exporter, "functionalstorage:netherite_upgrade_smithing");
+                                .save(output, "functionalstorage:netherite_upgrade_smithing");
 
                 // Armory Cabinet (uses STONE tag)
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.ARMORY_CABINET)
@@ -188,7 +192,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', EMPTY_DRAWER)
                                 .define('D', Items.COMPARATOR)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Pulling Upgrade (uses STONES tag)
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.PULLING_UPGRADE)
@@ -198,7 +202,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', Items.HOPPER)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Pushing Upgrade (uses STONES tag)
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.PUSHING_UPGRADE)
@@ -208,17 +212,17 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('R', Items.HOPPER)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Pulling and Pushing Upgrades turn into each other, like the original
                 shapeless(RecipeCategory.MISC, FunctionalStorageItems.PUSHING_UPGRADE)
                                 .requires(FunctionalStorageItems.PULLING_UPGRADE)
                                 .unlockedBy("has_puller_upgrade", has(FunctionalStorageItems.PULLING_UPGRADE))
-                                .save(exporter, "functionalstorage:pusher_upgrade_from_puller");
+                                .save(output, "functionalstorage:pusher_upgrade_from_puller");
                 shapeless(RecipeCategory.MISC, FunctionalStorageItems.PULLING_UPGRADE)
                                 .requires(FunctionalStorageItems.PUSHING_UPGRADE)
                                 .unlockedBy("has_pusher_upgrade", has(FunctionalStorageItems.PUSHING_UPGRADE))
-                                .save(exporter, "functionalstorage:puller_upgrade_from_pusher");
+                                .save(output, "functionalstorage:puller_upgrade_from_pusher");
 
                 // Generator upgrades
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.DRIPPING_UPGRADE)
@@ -228,19 +232,19 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('R', Items.LAVA_BUCKET)
                                 .define('D', Items.CAULDRON)
                                 .unlockedBy("has_stone", has(STONES))
-                                .save(exporter);
+                                .save(output);
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.WATER_GENERATOR_UPGRADE)
                                 .pattern("IBI").pattern("IDI").pattern("IBI")
                                 .define('I', STONES)
                                 .define('B', Items.WATER_BUCKET)
                                 .define('D', Items.BUCKET)
                                 .unlockedBy("has_stone", has(STONES))
-                                .save(exporter);
+                                .save(output);
                 shapeless(RecipeCategory.MISC, FunctionalStorageItems.OBSIDIAN_UPGRADE)
                                 .requires(FunctionalStorageItems.DRIPPING_UPGRADE, 4)
                                 .requires(FunctionalStorageItems.WATER_GENERATOR_UPGRADE)
                                 .unlockedBy("has_dripping_upgrade", has(FunctionalStorageItems.DRIPPING_UPGRADE))
-                                .save(exporter);
+                                .save(output);
 
                 // Collector Upgrade (uses STONES tag)
                 shaped(RecipeCategory.MISC, FunctionalStorageItems.COLLECTOR_UPGRADE)
@@ -250,7 +254,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('R', REDSTONE_DUSTS)
                                 .define('D', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // Ender Drawer
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.ENDER_DRAWER)
@@ -259,7 +263,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', ENDER_CHESTS)
                                 .define('L', EMPTY_DRAWER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== WOODEN DRAWERS (uses WOODEN_CHESTS tag) =====
                 // Oak drawers also take the planks of every wood without a drawer of its own (other mods' woods),
@@ -280,21 +284,21 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                                                 .define('P', plankIngredient)
                                                                 .define('C', WOODEN_CHESTS)
                                                                 .unlockedBy("has_planks", has(planks))
-                                                                .save(exporter);
+                                                                .save(output);
                                         } else if (type == com.koudesuk.functionalstorage.util.DrawerType.X_2) {
                                                 shaped(RecipeCategory.DECORATIONS, block, 2)
                                                                 .pattern("PCP").pattern("PPP").pattern("PCP")
                                                                 .define('P', plankIngredient)
                                                                 .define('C', WOODEN_CHESTS)
                                                                 .unlockedBy("has_planks", has(planks))
-                                                                .save(exporter);
+                                                                .save(output);
                                         } else if (type == com.koudesuk.functionalstorage.util.DrawerType.X_4) {
                                                 shaped(RecipeCategory.DECORATIONS, block, 4)
                                                                 .pattern("CPC").pattern("PPP").pattern("CPC")
                                                                 .define('P', plankIngredient)
                                                                 .define('C', WOODEN_CHESTS)
                                                                 .unlockedBy("has_planks", has(planks))
-                                                                .save(exporter);
+                                                                .save(output);
                                         }
                                 }
                         }
@@ -306,21 +310,21 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('P', ItemTags.PLANKS)
                                 .define('B', EMPTY_BUCKETS)
                                 .unlockedBy("has_bucket", has(Items.BUCKET))
-                                .save(exporter);
+                                .save(output);
 
                 shaped(RecipeCategory.DECORATIONS, FunctionalStorageBlocks.FLUID_DRAWER_2, 2)
                                 .pattern("PBP").pattern("PPP").pattern("PBP")
                                 .define('P', ItemTags.PLANKS)
                                 .define('B', EMPTY_BUCKETS)
                                 .unlockedBy("has_bucket", has(Items.BUCKET))
-                                .save(exporter);
+                                .save(output);
 
                 shaped(RecipeCategory.DECORATIONS, FunctionalStorageBlocks.FLUID_DRAWER_4, 4)
                                 .pattern("BPB").pattern("PPP").pattern("BPB")
                                 .define('P', ItemTags.PLANKS)
                                 .define('B', EMPTY_BUCKETS)
                                 .unlockedBy("has_bucket", has(Items.BUCKET))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== FRAMED FLUID DRAWERS =====
                 for (net.minecraft.world.level.block.Block block : FunctionalStorageBlocks.FRAMED_FLUID_DRAWER) {
@@ -333,7 +337,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                         builder.define('P', Items.IRON_NUGGET)
                                         .define('C', EMPTY_BUCKETS)
                                         .unlockedBy("has_iron_nugget", has(Items.IRON_NUGGET))
-                                        .save(exporter);
+                                        .save(output);
                 }
 
                 // ===== FRAMED DRAWERS =====
@@ -345,7 +349,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                                         .define('P', IRON_NUGGETS)
                                                         .define('C', WOODEN_CHESTS)
                                                         .unlockedBy("has_iron_nugget", has(Items.IRON_NUGGET))
-                                                        .save(exporter);
+                                                        .save(output);
                                         simpleToFramed(framedDrawerBlock, shaped(RecipeCategory.MISC, block)
                                                         .pattern("PPP").pattern("PCP").pattern("PPP"), 4);
                                 } else if (framedDrawerBlock
@@ -355,7 +359,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                                         .define('P', IRON_NUGGETS)
                                                         .define('C', WOODEN_CHESTS)
                                                         .unlockedBy("has_iron_nugget", has(Items.IRON_NUGGET))
-                                                        .save(exporter);
+                                                        .save(output);
                                         simpleToFramed(framedDrawerBlock, shaped(RecipeCategory.MISC, block)
                                                         .pattern(" P ").pattern("PCP").pattern(" P "), 4);
                                 } else if (framedDrawerBlock
@@ -365,7 +369,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                                         .define('P', IRON_NUGGETS)
                                                         .define('C', WOODEN_CHESTS)
                                                         .unlockedBy("has_iron_nugget", has(Items.IRON_NUGGET))
-                                                        .save(exporter);
+                                                        .save(output);
                                         simpleToFramed(framedDrawerBlock, shaped(RecipeCategory.MISC, block)
                                                         .pattern("PCP"), 1);
                                 }
@@ -380,7 +384,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('I', IRON_INGOTS)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== SIMPLE COMPACTING DRAWER (correct pattern: SSS/SDP/SIS) =====
                 shaped(RecipeCategory.DECORATIONS, FunctionalStorageBlocks.SIMPLE_COMPACTING_DRAWER)
@@ -390,7 +394,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('I', IRON_INGOTS)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== FRAMED COMPACTING DRAWER =====
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.FRAMED_COMPACTING_DRAWER)
@@ -400,14 +404,14 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('I', IRON_INGOTS)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
                 // A compacting drawer becomes a framed one and keeps what it holds
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.FRAMED_COMPACTING_DRAWER)
                                 .pattern("S S").pattern("SDS").pattern(" S ")
                                 .define('S', IRON_NUGGETS)
                                 .define('D', FunctionalStorageBlocks.COMPACTING_DRAWER)
                                 .unlockedBy("has_compacting_drawer", has(FunctionalStorageBlocks.COMPACTING_DRAWER))
-                                .save(CopyComponentsRecipe.output(exporter, 4, FSAttachments.TILE),
+                                .save(CopyComponentsRecipe.output(output, 4, FSAttachments.TILE),
                                                 "functionalstorage:framed_compacting_drawer_from_simple");
 
                 // ===== FRAMED SIMPLE COMPACTING DRAWER =====
@@ -419,14 +423,14 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('D', EMPTY_DRAWER)
                                 .define('I', IRON_INGOTS)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.FRAMED_SIMPLE_COMPACTING_DRAWER)
                                 .pattern("SSS").pattern("SDS").pattern(" S ")
                                 .define('S', IRON_NUGGETS)
                                 .define('D', FunctionalStorageBlocks.SIMPLE_COMPACTING_DRAWER)
                                 .unlockedBy("has_simple_compacting_drawer",
                                                 has(FunctionalStorageBlocks.SIMPLE_COMPACTING_DRAWER))
-                                .save(CopyComponentsRecipe.output(exporter, 4, FSAttachments.TILE),
+                                .save(CopyComponentsRecipe.output(output, 4, FSAttachments.TILE),
                                                 "functionalstorage:framed_simple_compacting_drawer_from_simple");
 
                 // ===== STORAGE CONTROLLER (correct pattern: IBI/CDC/IBI) =====
@@ -437,7 +441,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', EMPTY_DRAWER)
                                 .define('D', Items.COMPARATOR)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== CONTROLLER EXTENSION (correct pattern: IBI/CDC/IBI) =====
                 shaped(RecipeCategory.DECORATIONS, FunctionalStorageBlocks.CONTROLLER_EXTENSION)
@@ -447,7 +451,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', EMPTY_DRAWER)
                                 .define('D', Items.REPEATER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== FRAMED STORAGE CONTROLLER =====
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.FRAMED_DRAWER_CONTROLLER)
@@ -457,7 +461,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', EMPTY_DRAWER)
                                 .define('D', Items.COMPARATOR)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== FRAMED CONTROLLER EXTENSION (Access Point) =====
                 shaped(RecipeCategory.MISC, FunctionalStorageBlocks.FRAMED_CONTROLLER_EXTENSION)
@@ -467,7 +471,7 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                 .define('C', EMPTY_DRAWER)
                                 .define('D', Items.REPEATER)
                                 .unlockedBy("has_drawer", has(DRAWER))
-                                .save(exporter);
+                                .save(output);
 
                 // ===== CUSTOM COMPACTING (the original's custom_compacting recipes) =====
                 compacting(new ItemStackTemplate(Items.GLOWSTONE_DUST, 4), new ItemStackTemplate(Items.GLOWSTONE), "glowstone");
@@ -496,13 +500,13 @@ public class FunctionalStorageRecipeProvider extends FabricRecipeProvider {
                                                 .define('C', DefaultCustomIngredients.difference(sameSize,
                                                                 Ingredient.of(framed, fluidDrawer)))
                                                 .unlockedBy("has_drawer", has(StorageTags.DRAWER))
-                                                .save(CopyComponentsRecipe.output(exporter, copyIndex, FSAttachments.TILE),
+                                                .save(CopyComponentsRecipe.output(output, copyIndex, FSAttachments.TILE),
                                                                 "functionalstorage:" + net.minecraft.core.registries.BuiltInRegistries.BLOCK
                                                                                 .getKey(framed).getPath() + "_from_simple");
                         }
 
                         private void compacting(ItemStackTemplate lower, ItemStackTemplate higher, String name) {
-                                new CustomCompactingRecipe(lower, higher).save(exporter,
+                                new CustomCompactingRecipe(lower, higher).save(output,
                                                 Identifier.fromNamespaceAndPath("functionalstorage", "compacting/" + name));
                         }
                 };

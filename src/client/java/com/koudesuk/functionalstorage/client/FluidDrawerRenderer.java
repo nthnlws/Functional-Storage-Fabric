@@ -60,17 +60,17 @@ public class FluidDrawerRenderer
 
         poseStack.pushPose();
         Direction facing = tile.getFacingDirection();
-        poseStack.mulPose(Axis.YP.rotationDegrees(-180));
+        poseStack.rotate(Axis.YP.rotationDegrees(-180));
         if (facing == Direction.NORTH) {
             poseStack.translate(-1, 0, -1);
         } else if (facing == Direction.EAST) {
             poseStack.translate(0, 0, -1);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-90));
+            poseStack.rotate(Axis.YP.rotationDegrees(-90));
         } else if (facing == Direction.SOUTH) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(-180));
+            poseStack.rotate(Axis.YP.rotationDegrees(-180));
         } else if (facing == Direction.WEST) {
             poseStack.translate(-1, 0, 0);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.rotate(Axis.YP.rotationDegrees(90));
         }
         int light = DrawerRenderer.getFrontLight(tile, state.lightCoords);
         submitContents(poseStack, submitNodeCollector, light, tile);

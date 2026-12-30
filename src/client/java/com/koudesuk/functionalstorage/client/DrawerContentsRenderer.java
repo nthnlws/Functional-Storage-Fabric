@@ -38,7 +38,7 @@ public final class DrawerContentsRenderer {
     public static void submitFluids(PoseStack poseStack, SubmitNodeCollector collector, int light,
             FluidDrawerTile tile) {
         // FluidDrawerRenderer's transform for a north facing drawer
-        poseStack.mulPose(Axis.YP.rotationDegrees(-180));
+        poseStack.rotate(Axis.YP.rotationDegrees(-180));
         poseStack.translate(-1, 0, -1);
         FluidDrawerRenderer.submitContents(poseStack, collector, light, tile);
     }

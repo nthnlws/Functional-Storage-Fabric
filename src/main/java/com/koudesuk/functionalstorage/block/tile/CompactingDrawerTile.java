@@ -150,7 +150,7 @@ public class CompactingDrawerTile extends ItemControllableDrawerTile<CompactingD
                     long extracted = handler.extractFromSlot(slot, resource, maxExtract, transaction);
                     if (extracted > 0) {
                         ItemStack extractedStack = resource.toStack((int) extracted);
-                        player.getInventory().placeItemBackInInventory(extractedStack);
+                        player.getInventory().placeItemBackInInventory(extractedStack, net.minecraft.util.Prediction.SERVER_ONLY);
                         transaction.commit();
                     }
                 }
@@ -206,7 +206,7 @@ public class CompactingDrawerTile extends ItemControllableDrawerTile<CompactingD
      * Public method for loading tile data from an ItemStack's component data.
      * This is used in Block.setPlacedBy() to restore tile state.
      */
-    public void loadFromTag(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+    public void loadFromTag(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
         this.loadAdditional(net.minecraft.world.level.storage.TagValueInput.create(
                 net.minecraft.util.ProblemReporter.DISCARDING, registries, tag));
     }
@@ -220,7 +220,7 @@ public class CompactingDrawerTile extends ItemControllableDrawerTile<CompactingD
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

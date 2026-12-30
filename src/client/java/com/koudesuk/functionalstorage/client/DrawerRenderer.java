@@ -14,7 +14,6 @@ import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -93,7 +92,7 @@ public class DrawerRenderer<T extends DrawerTile> implements BlockEntityRenderer
      */
     static int getFrontLight(ControllableDrawerTile<?> tile, int fallback) {
         return tile.getLevel() != null
-                ? LevelRenderer.getLightCoords(tile.getLevel(), tile.getBlockPos().relative(tile.getFacingDirection()))
+                ? net.minecraft.util.LightCoordsUtil.getLightCoords(tile.getLevel(), tile.getBlockPos().relative(tile.getFacingDirection()))
                 : fallback;
     }
 
@@ -234,7 +233,7 @@ public class DrawerRenderer<T extends DrawerTile> implements BlockEntityRenderer
                     new Vector3f(0), new Vector3f(0), .4f));
         }
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(180));
+        poseStack.rotate(Axis.YP.rotationDegrees(180));
         if (options.isActive(ConfigurationToolItem.ConfigurationAction.TOGGLE_RENDER)) {
             itemState.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
         }

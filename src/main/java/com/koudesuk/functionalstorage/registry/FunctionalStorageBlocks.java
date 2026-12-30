@@ -142,7 +142,7 @@ public class FunctionalStorageBlocks {
                         String name = "framed_fluid_drawer_" + type.getSlots();
                         Block block = registerBlock(name, properties -> new FramedFluidDrawerBlock(type, properties),
                                         BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).noOcclusion()
-                                                        .isViewBlocking((state, level, pos) -> false));
+                                                        .isViewBlocking((state, level, pos, box) -> false));
                         FRAMED_FLUID_DRAWER.add(block);
                         registerDrawerBlockItem(name, block);
                 }
@@ -158,12 +158,12 @@ public class FunctionalStorageBlocks {
 
         private static BlockBehaviour.Properties framedIronProperties() {
                 return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()
-                                .isViewBlocking((state, level, pos) -> false);
+                                .isViewBlocking((state, level, pos, box) -> false);
         }
 
         private static BlockBehaviour.Properties framedDrawerProperties() {
                 return BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(1.5f, 1.5f).noOcclusion()
-                                .isViewBlocking((state, level, pos) -> false);
+                                .isViewBlocking((state, level, pos, box) -> false);
         }
 
         private static <T extends Block> T registerBlock(String name, Function<BlockBehaviour.Properties, T> factory,

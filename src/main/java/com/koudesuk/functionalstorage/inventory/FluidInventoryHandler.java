@@ -163,7 +163,7 @@ public abstract class FluidInventoryHandler implements Storage<FluidVariant> {
         return compoundTag;
     }
 
-    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderGetter.Provider registries) {
         CompoundTag bigFluids = nbt.getCompoundOrEmpty(BIG_FLUIDS);
         for (String allKey : bigFluids.keySet()) {
             int i = Integer.parseInt(allKey);

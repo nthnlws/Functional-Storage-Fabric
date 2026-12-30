@@ -174,7 +174,7 @@ public class EnderDrawerTile extends ItemControllableDrawerTile<EnderDrawerTile>
                 long extracted = handler.extractFromSlot(slot, resource, maxExtract, transaction);
                 if (extracted > 0) {
                     ItemStack extractedStack = resource.toStack((int) extracted);
-                    player.getInventory().placeItemBackInInventory(extractedStack);
+                    player.getInventory().placeItemBackInInventory(extractedStack, net.minecraft.util.Prediction.SERVER_ONLY);
                     transaction.commit();
                     // Sync to clients after extraction
                     syncToClients();

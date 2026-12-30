@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -60,7 +61,7 @@ public final class FramedDrawerItemRenderer implements SpecialModelRenderer<Fram
         FramedDrawerModel.emitParts(mesh.emitter(), parts, data.design(), BlockAndTintGetter.EMPTY, BlockPos.ZERO,
                 face -> false, true);
         collector.submitItem(poseStack, ItemDisplayContext.NONE, lightCoords, overlayCoords, outlineColor, NO_TINTS,
-                List.of(), mesh, hasFoil ? ItemStackRenderState.FoilType.STANDARD : ItemStackRenderState.FoilType.NONE);
+                ItemQuads.EMPTY, mesh.immutableCopy(), hasFoil ? ItemStackRenderState.FoilType.STANDARD : ItemStackRenderState.FoilType.NONE);
     }
 
     @Override

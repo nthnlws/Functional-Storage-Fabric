@@ -46,7 +46,7 @@ public class ArmoryCabinetTile extends BlockEntity
      * Public method for loading tile data from an ItemStack's component data.
      * This is used in Block.setPlacedBy() to restore tile state.
      */
-    public void loadFromTag(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+    public void loadFromTag(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
         this.loadAdditional(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
     }
 
@@ -75,7 +75,7 @@ public class ArmoryCabinetTile extends BlockEntity
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

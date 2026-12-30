@@ -206,7 +206,7 @@ public abstract class BigInventoryHandler implements Storage<ItemVariant>, Slott
         return compoundTag;
     }
 
-    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    public void deserializeNBT(CompoundTag nbt, net.minecraft.core.HolderGetter.Provider registries) {
         CompoundTag bigItems = nbt.getCompoundOrEmpty(BIG_ITEMS);
         for (String allKey : bigItems.keySet()) {
             int i = Integer.parseInt(allKey);

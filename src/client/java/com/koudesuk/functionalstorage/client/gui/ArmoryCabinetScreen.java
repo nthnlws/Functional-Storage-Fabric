@@ -1,5 +1,7 @@
 package com.koudesuk.functionalstorage.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.koudesuk.functionalstorage.FunctionalStorage;
 import com.koudesuk.functionalstorage.inventory.ArmoryCabinetMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -7,7 +9,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -72,10 +74,10 @@ public class ArmoryCabinetScreen extends AbstractContainerScreen<ArmoryCabinetMe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         // The 8 cabinet columns, the scroll bar track where the ninth would be, and the player inventory
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, leftPos, topPos, 0, 0, imageWidth,
+        graphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, leftPos, topPos, 0, 0, imageWidth,
                 imageHeight, 256, 256);
         drawScrollbar(graphics);
     }
@@ -87,12 +89,12 @@ public class ArmoryCabinetScreen extends AbstractContainerScreen<ArmoryCabinetMe
         int max = menu.getMaxScrollRow();
         int thumbY = max <= 0 ? barY
                 : barY + (int) ((ROWS_HEIGHT - THUMB_HEIGHT) * (menu.getScrollRow() / (float) max));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, max <= 0 ? SCROLLER_DISABLED_SPRITE : SCROLLER_SPRITE,
+        graphics.blitSprite(GuiPipeline.TEXTURED, max <= 0 ? SCROLLER_DISABLED_SPRITE : SCROLLER_SPRITE,
                 barX, thumbY, SCROLLBAR_WIDTH, THUMB_HEIGHT);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, title, titleLabelX, titleLabelY, LABEL_COLOR, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, LABEL_COLOR, false);
     }
@@ -119,7 +121,7 @@ public class ArmoryCabinetScreen extends AbstractContainerScreen<ArmoryCabinetMe
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && isInScrollbar(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isInScrollbar(event.x(), event.y())) {
             scrolling = true;
             updateScrollFromMouse(event.y());
             return true;

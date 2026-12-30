@@ -71,11 +71,11 @@ public class ArmoryCabinetMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, INVENTORY_Y + row * 18));
+                addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, INVENTORY_Y + row * 18, net.minecraft.world.inventory.Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(playerInventory, column, 8 + column * 18, INVENTORY_Y + 58));
+            addSlot(new Slot(playerInventory, column, 8 + column * 18, INVENTORY_Y + 58, net.minecraft.world.inventory.Slot.Section.HOTBAR));
         }
 
         rebuildFilter();
@@ -206,7 +206,7 @@ public class ArmoryCabinetMenu extends AbstractContainerMenu {
         private int armoryIndex;
 
         private ArmorySlot(ArmoryCabinetInventoryHandler handler, int visibleIndex, int x, int y) {
-            super(new SimpleContainer(0), visibleIndex, x, y);
+            super(new SimpleContainer(0), visibleIndex, x, y, net.minecraft.world.inventory.Slot.Section.CONTAINER);
             this.handler = handler;
             this.armoryIndex = visibleIndex;
         }
